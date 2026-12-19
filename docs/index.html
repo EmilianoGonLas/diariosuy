@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<style>body{background-color:white;}</style>
+<script src="lib/jquery-3.7.1/jquery.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<link href="lib/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet" />
+<script src="lib/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+<link href="lib/Source_Sans_3-0.4.10/font.css" rel="stylesheet" />
+<script src="lib/bs3compat-0.12.0/transition.js"></script>
+<script src="lib/bs3compat-0.12.0/tabs.js"></script>
+<script src="lib/bs3compat-0.12.0/bs3compat.js"></script>
+<script src="lib/bslib-component-js-0.12.0/components.min.js"></script>
+<script src="lib/bslib-component-js-0.12.0/web-components.min.js" type="module"></script>
+<link href="lib/bslib-component-css-0.12.0/components.css" rel="stylesheet" />
+  <link rel="stylesheet" href="tutorial.css"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Diarios del Parlamento · Uruguay</title>
+  <script>
+document.addEventListener("click", function (ev) {
+  var boton = ev.target.closest(".btn-copiar");
+  if (!boton) return;
+
+  var codigo = boton.parentElement.querySelector("code");
+  if (!codigo) return;
+  var texto = codigo.innerText;
+
+  function avisar(ok) {
+    boton.textContent = ok ? "¡Copiado!" : "No se pudo copiar";
+    boton.classList.toggle("copiado", ok);
+    setTimeout(function () {
+      boton.textContent = "Copiar";
+      boton.classList.remove("copiado");
+    }, 1800);
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(texto).then(function () { avisar(true); },
+                                              function () { avisar(false); });
+  } else {
+    var area = document.createElement("textarea");
+    area.value = texto;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    avisar(ok);
+  }
+});
+</script>
+</head>
+<body>
+<div class="container-fluid">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-icono">🏛️</div>
+      <h1 class="hero-titulo">Diarios del Parlamento</h1>
+      <p class="hero-bajada">
+        Buscá cualquier tema en los diarios de sesión del Parlamento uruguayo, 
+        descargá los PDFs y analizá cuándo se habló de qué.
+      </p>
+      <p class="hero-nota">Es un paquete de R que corre en tu computadora y se abre en tu navegador.</p>
+      <div class="hero-acciones">
+        <a href="https://github.com/EmilianoGonLas/diariosuy" target="_blank" class="btn btn-light btn-lg">Ver el código en GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="contenido">
+    <div class="aviso">
+      <div class="aviso-icono">🇺🇾</div>
+      <div>
+        <h2 class="aviso-titulo">Por qué esto se instala y no es una web</h2>
+        <p>
+          El sitio del Parlamento 
+          <strong>rechaza las conexiones desde fuera de Uruguay</strong>
+          : responde 
+          <code>HTTP 403</code>
+           a las IP extranjeras. Una app 
+          publicada en la web consultaría el sitio desde el servidor donde 
+          está alojada, no desde tu conexión, y por eso no obtiene 
+          resultados.
+        </p>
+        <p>
+          Corriendo el paquete en tu propia máquina, la consulta sale desde tu 
+          conexión y funciona. Por eso 
+          <strong>necesitás estar conectado desde Uruguay</strong>
+           para que el buscador traiga resultados.
+        </p>
+      </div>
+    </div>
+    <h2 class="seccion">Cómo instalarlo</h2>
+    <div class="paso">
+      <div class="paso-num">1</div>
+      <div class="paso-cuerpo">
+        <h3 class="paso-titulo">Tené R instalado</h3>
+        <p>
+          Hace falta R 4.1 o superior. Si no lo tenés, se baja de 
+          <a href="https://cran.r-project.org/" target="_blank">CRAN</a>
+          . Se recomienda usarlo con 
+          <a href="https://posit.co/download/rstudio-desktop/" target="_blank">RStudio</a>
+          .
+        </p>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">2</div>
+      <div class="paso-cuerpo">
+        <h3 class="paso-titulo">Sólo en Linux: instalá poppler</h3>
+        <p>
+          El paquete lee PDFs con 
+          <code>pdftools</code>
+          , que en Linux 
+          necesita una biblioteca del sistema. En Debian o Ubuntu:
+        </p>
+        <div class="codigo-caja">
+          <button class="btn-copiar" type="button" aria-label="Copiar el código al portapapeles">Copiar</button>
+          <pre class="bloque-codigo"><code>sudo apt install libpoppler-cpp-dev</code></pre>
+        </div>
+        <p class="nota">En Windows y macOS no hace falta: ya viene resuelto.</p>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">3</div>
+      <div class="paso-cuerpo">
+        <h3 class="paso-titulo">Instalá el paquete</h3>
+        <p>Desde la consola de R:</p>
+        <div class="codigo-caja">
+          <button class="btn-copiar" type="button" aria-label="Copiar el código al portapapeles">Copiar</button>
+          <pre class="bloque-codigo"><code>install.packages("diariosuy", repos = c(
+  "https://emilianogonlas.r-universe.dev",
+  "https://cloud.r-project.org"
+))</code></pre>
+        </div>
+        <p class="nota">
+          Se instala desde 
+          <a href="https://emilianogonlas.r-universe.dev" target="_blank">r-universe</a>
+          , que publica versiones ya compiladas para Windows y macOS. 
+          La primera vez puede tardar unos minutos porque instala las 
+          dependencias.
+        </p>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">4</div>
+      <div class="paso-cuerpo">
+        <h3 class="paso-titulo">Abrí la app</h3>
+        <div class="codigo-caja">
+          <button class="btn-copiar" type="button" aria-label="Copiar el código al portapapeles">Copiar</button>
+          <pre class="bloque-codigo"><code>library(diariosuy)
+abrir_app()</code></pre>
+        </div>
+        <p>
+          Eso levanta la aplicación y abre tu navegador. Cada vez que la 
+          quieras usar, alcanza con esas dos líneas.
+        </p>
+      </div>
+    </div>
+    <h2 class="seccion">Cómo se usa</h2>
+    <div class="uso">
+      <h3>Buscador</h3>
+      <p>
+        Escribís un término —o varios separados por comas—, elegís las 
+        legislaturas y el cuerpo legislativo, y te devuelve las sesiones que 
+        lo mencionan. Marcás las que te interesan y las descargás en un ZIP.
+      </p>
+      <figure class="captura">
+        <img src="02-resultados.png" alt="Búsqueda de “aborto” en las legislaturas L y XLIX: 30 sesiones."/>
+        <figcaption>Búsqueda de “aborto” en las legislaturas L y XLIX: 30 sesiones.</figcaption>
+      </figure>
+    </div>
+    <div class="uso">
+      <h3>Analizador</h3>
+      <p>
+        Elegís el ZIP que te dio el Buscador —tal cual, sin descomprimir— o 
+        una carpeta con PDFs, y escribís el tema. Te devuelve las sesiones 
+        ordenadas por relevancia, los fragmentos donde aparece el término, 
+        un gráfico de evolución en el tiempo y otro de co-ocurrencia con 
+        otros temas que agregues.
+      </p>
+      <figure class="captura">
+        <img src="04-analisis.png" alt="Análisis de seis diarios de sesión para el término “aborto”."/>
+        <figcaption>Análisis de seis diarios de sesión para el término “aborto”.</figcaption>
+      </figure>
+    </div>
+    <h2 class="seccion">También se puede usar sin la app</h2>
+    <p>
+      Las funciones están expuestas, así que se pueden llamar directamente 
+      desde un script:
+    </p>
+    <div class="codigo-caja">
+      <button class="btn-copiar" type="button" aria-label="Copiar el código al portapapeles">Copiar</button>
+      <pre class="bloque-codigo"><code>library(diariosuy)
+
+sesiones &lt;- buscar_sesiones("aborto", camara = "All", lgl_ids = c(49, 50))
+descargar_sesiones(sesiones[1:5, ], "pdfs/")
+analizar_pdfs("pdfs/", "aborto")  # también acepta un .zip</code></pre>
+    </div>
+    <h2 class="seccion">Lo que conviene saber de la fuente</h2>
+    <ul class="advertencias">
+      <li>
+        <strong>Algunos diarios son escaneos sin capa de texto.</strong>
+         En esos casos el análisis va a encontrar menos menciones de las que 
+        realmente hay, porque el texto no se puede extraer. La mayoría del 
+        archivo, incluso el de 1990, sí tiene texto extraíble.
+      </li>
+      <li>
+        <strong>El buscador consulta el índice oficial en vivo.</strong>
+         Los resultados son los que devuelve el buscador del Parlamento, con 
+        sus propios criterios.
+      </li>
+    </ul>
+    <div class="pie">
+      <p>
+        <a href="https://emilianogonlas.r-universe.dev" target="_blank">Paquete en r-universe</a>
+         · 
+        <a href="https://github.com/EmilianoGonLas/diariosuy" target="_blank">Código y reporte de errores</a>
+         · Datos: 
+        <a href="https://parlamento.gub.uy/documentosyleyes/documentos/diarios-de-sesion" target="_blank">Parlamento del Uruguay</a>
+      </p>
+      <p class="nota">Licencia MIT.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
