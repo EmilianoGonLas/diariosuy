@@ -7,7 +7,7 @@ junto a qué otros temas.
 
 La app corre en tu computadora y se abre en tu navegador.
 
-**Guía de instalación con capturas:** https://emilianogonzalez.shinyapps.io/diariosuy/
+**Guía de instalación con capturas:** https://emilianogonlas.github.io/diariosuy/
 
 ## Por qué se instala en vez de usarse en una web
 
@@ -104,7 +104,7 @@ analizar_pdfs("sesiones.zip", "aborto")
 |---|---|
 | `R/` | El paquete: scraper, descargador, analizador, gráficos y la app. |
 | `inst/www/` | Hoja de estilos de la app. |
-| `tutorial/` | La página de instalación que se publica en shinyapps.io. Es una app Shiny estática, con su propio `www/` y las capturas. Se despliega con `Rscript deploy.R`. |
+| `tutorial/` | La página de instalación, escrita como UI de Shiny con su propio `www/` y las capturas. Se convierte a HTML estático en `docs/` con `Rscript tools/render_tutorial.R` y se publica con GitHub Pages. |
 | `man/` | Documentación generada por roxygen2. |
 
 La página del tutorial se publica aparte a propósito: no puede ser el paquete

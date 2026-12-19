@@ -1,4 +1,7 @@
-# deploy.R — publica la página de instrucciones en shinyapps.io
+# deploy.R — OBSOLETO: shinyapps.io migra a Connect Cloud. La página ahora es estática:
+# ver tools/render_tutorial.R (GitHub Pages). Se deja como referencia.
+#
+# (antes) publica la página de instrucciones en shinyapps.io
 #
 # Ojo: lo que se publica es tutorial/, no el paquete. La app del buscador ya no
 # se publica porque no puede funcionar en la nube: shinyapps.io corre en
